@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<robot name="simple_robot">
+
+  <link name="base_link">
+    <inertial>
+      <origin/>
+      <mass value="5.6056"/>
+      <inertia ixx="0.02456" ixy="0" ixz="0" iyy="0.05518" iyz="0" izz="0.07016"/>
+    </inertial>
+    <visual>
+      <geometry>
+          <!-- <mesh filename="package://lite3_description/meshes/torso.STL" scale="0.001 0.001 0.001"/> -->
+          <mesh filename="/home/khanh/khanh/dog_sim_ws/install/lite3_description/share/lite3_description/meshes/torso.STL" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.01"/>
+      <geometry>
+        <box size="0.5 0.1 0.12"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <gazebo reference="base_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+</robot>

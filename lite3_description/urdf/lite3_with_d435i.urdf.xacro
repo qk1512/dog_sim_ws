@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<robot name="lite3_with_d435i" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <!-- Declare argument for D435i plugin -->
+  <xacro:arg name="use_nominal_extrinsics" default="true"/>
+
+  <!-- Include Lite3 URDF -->
+  <xacro:include filename="$(find lite3_description)/urdf/Lite3.urdf.xacro"/>
+
+  <!-- Include RealSense D435i -->
+  <xacro:include filename="$(find lite3_description)/urdf/depth_camera.urdf.xacro"/>
+
+  <!-- Mount RealSense D435i on TORSO -->
+  <xacro:sensor_d435i parent="TORSO" name="d435i" use_nominal_extrinsics="$(arg use_nominal_extrinsics)">
+    <origin xyz="0.1 0 0.2" rpy="0 0 0"/>
+  </xacro:sensor_d435i>
+
+</robot>
